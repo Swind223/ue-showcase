@@ -116,24 +116,68 @@
 
     const defaultLabel = coverLabel ? coverLabel.textContent : "播放演示";
     const defaultAria = cover.getAttribute("aria-label") || "播放演示视频";
+    const sources = Array.from(video.querySelectorAll("source"));
+    let loadTimer = 0;
+    let failed = false;
+
+    function clearLoadTimer() {
+      window.clearTimeout(loadTimer);
+      loadTimer = 0;
+    }
+
+    function failPlayback() {
+      clearLoadTimer();
+      failed = true;
+      frame.classList.remove("is-loading");
+      frame.classList.remove("is-playing");
+
+      if (coverLabel) {
+        coverLabel.textContent = "加载失败，请重试";
+      }
+      cover.setAttribute("aria-label", "视频加载失败，点击重试");
+    }
 
     cover.addEventListener("click", () => {
+      if (failed) {
+        failed = false;
+        video.load();
+      }
+
       if (video.ended) {
         video.currentTime = 0;
       }
 
+      clearLoadTimer();
+      loadTimer = window.setTimeout(() => {
+        if (frame.classList.contains("is-loading")) {
+          failPlayback();
+        }
+      }, 15000);
+
+      frame.classList.add("is-loading");
       frame.classList.add("is-playing");
 
       const playAttempt = video.play();
       if (playAttempt && typeof playAttempt.catch === "function") {
+        playAttempt.then(() => {
+          clearLoadTimer();
+          frame.classList.remove("is-loading");
+        });
         playAttempt.catch(() => {
-          frame.classList.remove("is-playing");
-          if (coverLabel) {
-            coverLabel.textContent = "加载失败，请重试";
-          }
-          cover.setAttribute("aria-label", "视频加载失败，点击重试");
+          failPlayback();
         });
       }
+    });
+
+    video.addEventListener("playing", () => {
+      failed = false;
+      clearLoadTimer();
+      frame.classList.remove("is-loading");
+    });
+
+    video.addEventListener("pause", () => {
+      clearLoadTimer();
+      frame.classList.remove("is-loading");
     });
 
     video.addEventListener("play", () => {
@@ -152,6 +196,9 @@
     });
 
     video.addEventListener("ended", () => {
+      failed = false;
+      clearLoadTimer();
+      frame.classList.remove("is-loading");
       frame.classList.remove("is-playing");
       if (coverLabel) {
         coverLabel.textContent = "重播演示";
@@ -160,10 +207,17 @@
     });
 
     video.addEventListener("error", () => {
-      frame.classList.remove("is-playing");
-      if (coverLabel) {
-        coverLabel.textContent = "加载失败，请重试";
-      }
+      failPlayback();
+    });
+
+    sources.forEach((source) => {
+      source.addEventListener("error", () => {
+        window.setTimeout(() => {
+          if (video.readyState === 0 && video.networkState === 3) {
+            failPlayback();
+          }
+        }, 80);
+      });
     });
 
     video.addEventListener("emptied", () => {
