@@ -160,7 +160,7 @@
         if (frame.classList.contains("is-loading")) {
           failPlayback();
         }
-      }, 15000);
+      }, 30000);
 
       frame.classList.add("is-loading");
       frame.classList.add("is-playing");
