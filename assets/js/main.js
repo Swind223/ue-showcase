@@ -115,9 +115,9 @@
       return;
     }
 
+    const sourceUrl = video.getAttribute("src");
     const defaultLabel = coverLabel ? coverLabel.textContent : "播放演示";
     const defaultAria = cover.getAttribute("aria-label") || "播放演示视频";
-    const sources = Array.from(video.querySelectorAll("source"));
     let loadTimer = 0;
     let failed = false;
 
@@ -141,6 +141,11 @@
     }
 
     cover.addEventListener("click", () => {
+      if (!video.getAttribute("src") && sourceUrl) {
+        video.setAttribute("src", sourceUrl);
+        failed = false;
+      }
+
       if (failed) {
         failed = false;
         video.load();
@@ -202,25 +207,26 @@
           return;
         }
 
-        if (!other.video.paused && !other.video.ended) {
-          other.video.pause();
-        }
-
         // Only one demo stays active at a time. Releasing the previous clip
         // stops background buffering from competing with the new video.
-        if (
+        const otherIsActive =
           otherFrame.classList.contains("is-playing") ||
           otherFrame.classList.contains("is-loading") ||
-          other.video.currentTime > 0
-        ) {
+          other.video.currentTime > 0;
+
+        if (otherIsActive) {
           otherFrame.classList.remove("is-loading");
           otherFrame.classList.remove("is-playing");
+          other.video.pause();
+          other.video.removeAttribute("src");
           other.video.load();
 
           if (other.coverLabel) {
             other.coverLabel.textContent = other.defaultLabel;
           }
           other.cover.setAttribute("aria-label", other.defaultAria);
+        } else if (!other.video.paused && !other.video.ended) {
+          other.video.pause();
         }
       });
     });
@@ -238,16 +244,6 @@
 
     video.addEventListener("error", () => {
       failPlayback();
-    });
-
-    sources.forEach((source) => {
-      source.addEventListener("error", () => {
-        window.setTimeout(() => {
-          if (video.readyState === 0 && video.networkState === 3) {
-            failPlayback();
-          }
-        }, 80);
-      });
     });
 
     video.addEventListener("emptied", () => {
