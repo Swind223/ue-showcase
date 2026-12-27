@@ -12,7 +12,7 @@
 | 02 拆械 WEAPON ASSEMBLY | C02 | `weapon-assembly.mp4`（源：video-part1） | 关卡视图、内容浏览器、BP_KT 事件图 |
 | 03 极氪 ZEEKR STUDY | C04 | `zeekr-study.mp4`（源：video-part3） | 关卡视图、BP_Zeekr 组件视口、BP_Camera 事件图 |
 
-视频均为无声实机画面，已统一压制为 1280×720 的 H.264 MP4，并开启 faststart；截图由原始 2560×1412 PNG 转为 1920px 宽的 WebP。
+视频均为无声实机画面，已统一压制为 1280×720、CRF 26 的 H.264 MP4，并开启 faststart；截图由原始 2560×1412 PNG 转为 1920px 宽的 WebP。
 
 ## 本地预览
 

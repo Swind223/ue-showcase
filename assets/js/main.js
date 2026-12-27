@@ -159,13 +159,19 @@
 
       const playAttempt = video.play();
       if (playAttempt && typeof playAttempt.catch === "function") {
-        playAttempt.then(() => {
-          clearLoadTimer();
-          frame.classList.remove("is-loading");
-        });
-        playAttempt.catch(() => {
-          failPlayback();
-        });
+        playAttempt
+          .then(() => {
+            clearLoadTimer();
+            frame.classList.remove("is-loading");
+          })
+          .catch((error) => {
+            if (error && error.name === "AbortError") {
+              clearLoadTimer();
+              frame.classList.remove("is-loading");
+              return;
+            }
+            failPlayback();
+          });
       }
     });
 
