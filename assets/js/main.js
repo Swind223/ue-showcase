@@ -104,6 +104,7 @@
   /* ---------- Video players ---------- */
 
   const videoFrames = Array.from(document.querySelectorAll("[data-video-frame]"));
+  const videoStates = new WeakMap();
 
   videoFrames.forEach((frame) => {
     const video = frame.querySelector("video");
@@ -119,6 +120,8 @@
     const sources = Array.from(video.querySelectorAll("source"));
     let loadTimer = 0;
     let failed = false;
+
+    videoStates.set(frame, { video, cover, coverLabel, defaultLabel, defaultAria });
 
     function clearLoadTimer() {
       window.clearTimeout(loadTimer);
@@ -194,9 +197,30 @@
           return;
         }
 
-        const otherVideo = otherFrame.querySelector("video");
-        if (otherVideo && !otherVideo.paused && !otherVideo.ended) {
-          otherVideo.pause();
+        const other = videoStates.get(otherFrame);
+        if (!other) {
+          return;
+        }
+
+        if (!other.video.paused && !other.video.ended) {
+          other.video.pause();
+        }
+
+        // Only one demo stays active at a time. Releasing the previous clip
+        // stops background buffering from competing with the new video.
+        if (
+          otherFrame.classList.contains("is-playing") ||
+          otherFrame.classList.contains("is-loading") ||
+          other.video.currentTime > 0
+        ) {
+          otherFrame.classList.remove("is-loading");
+          otherFrame.classList.remove("is-playing");
+          other.video.load();
+
+          if (other.coverLabel) {
+            other.coverLabel.textContent = other.defaultLabel;
+          }
+          other.cover.setAttribute("aria-label", other.defaultAria);
         }
       });
     });
