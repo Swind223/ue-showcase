@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SWIND / UE 交互实验室 — 三个 Unreal Engine 交互原型</title>
+  <meta name="description" content="三个基于 Unreal Engine 的交互原型作品：角色形态切换、枪械拆装与极氪汽车可视化。每个项目附演示视频与编辑器截图。">
+  <meta name="theme-color" content="#080a09">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SWIND / UE 交互实验室">
+  <meta property="og:description" content="三个基于 Unreal Engine 的交互原型：角色形态切换、枪械拆装、极氪汽车可视化。">
+  <meta property="og:image" content="assets/posters/wild-morph.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript>
+    <style>
+      .video-cover { display: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" data-header>
+    <a class="brand" href="#top" aria-label="SWIND UE 交互实验室，回到首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.8l2.3 7 7.1-2.2-5.2 5.2 5.2 5.2-7.1-2.2-2.3 7-2.3-7-7.1 2.2 5.2-5.2-5.2-5.2 7.1 2.2z"/></svg>
+      </span>
+      <span class="brand-name">SWIND<small>UE INTERACTION LAB</small></span>
+    </a>
+
+    <nav class="site-nav" aria-label="项目导航">
+      <a href="#morph"><span>01</span>兽变</a>
+      <a href="#assembly"><span>02</span>拆械</a>
+      <a href="#zeekr"><span>03</span>极氪</a>
+    </nav>
+
+    <div class="header-meta">
+      <span class="header-status"><i aria-hidden="true"></i>3 PROJECTS / 2026</span>
+      <a class="icon-link" href="https://github.com/Swind223/ue-showcase" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看本站源码">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .7C5.7.7.6 5.8.6 12.1c0 5 3.3 9.3 7.8 10.8.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.4 11.4 0 0 0 7.8-10.8C23.4 5.8 18.3.7 12 .7z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-inner layout">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">
+            <span class="eyebrow-mark" aria-hidden="true">✳</span>
+            <span>UNREAL ENGINE · INTERACTION SHOWCASE</span>
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>2026</span>
+          </p>
+
+          <h1 class="hero-title reveal" id="hero-title" style="--delay: 1">
+            把点子，做成<br><span class="hero-highlight">可玩的</span>实验<span class="hero-period">。</span>
+          </h1>
+
+          <p class="hero-desc reveal" style="--delay: 2">
+            三个用 Unreal Engine 搭出来的交互原型：换一副身体去探索，把拆散的零件拼回去，给一辆车重新上色。每个项目都有一段实机演示，和来自编辑器的制作截图。
+          </p>
+
+          <div class="hero-actions reveal" style="--delay: 3">
+            <a class="btn btn--solid" href="#work">
+              <span>浏览三个项目</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16m0 0l-6-6m6 6l6-6"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#morph">
+              <span class="btn-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              <span>先看演示</span>
+            </a>
+          </div>
+
+          <dl class="hero-stats reveal" style="--delay: 4">
+            <div><dt>03</dt><dd>交互原型</dd></div>
+            <div><dt>03</dt><dd>演示短片</dd></div>
+            <div><dt>09</dt><dd>编辑器截图</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-stage reveal" style="--delay: 2" role="group" aria-label="三个项目的实机画面速览">
+          <span class="stage-coord" aria-hidden="true">DEMO REEL / VOL. 01</span>
+          <span class="stage-plus stage-plus--a" aria-hidden="true">+</span>
+          <span class="stage-plus stage-plus--b" aria-hidden="true">+</span>
+
+          <a class="stage-card stage-card--morph" href="#morph" aria-label="查看项目 01：兽变">
+            <img src="assets/posters/wild-morph.jpg" alt="《兽变》演示画面：鹿形角色站在平台场景中" width="1280" height="720" fetchpriority="high">
+            <span class="stage-card__meta">
+              <span><b>01</b> / 兽变 <em>WILD MORPH</em></span>
+              <span>00:17</span>
+            </span>
+          </a>
+
+          <a class="stage-card stage-card--assembly" href="#assembly" aria-label="查看项目 02：拆械">
+            <img src="assets/posters/weapon-assembly.jpg" alt="《拆械》演示画面：组装完成的步枪悬浮在紫色空间中" width="1280" height="720" fetchpriority="high">
+            <span class="stage-card__meta">
+              <span><b>02</b> / 拆械 <em>WEAPON ASSEMBLY</em></span>
+              <span>00:12</span>
+            </span>
+          </a>
+
+          <a class="stage-card stage-card--zeekr" href="#zeekr" aria-label="查看项目 03：极氪">
+            <img src="assets/posters/zeekr-study.jpg" alt="《极氪》演示画面：汽车模型旁排列着四个车漆色块" width="1280" height="720" fetchpriority="high">
+            <span class="stage-card__meta">
+              <span><b>03</b> / 极氪 <em>ZEEKR STUDY</em></span>
+              <span>00:23</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <a class="hero-scroll" href="#work" aria-label="向下浏览项目">
+        <span>SCROLL TO EXPLORE</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16m0 0l-6-6m6 6l6-6"/></svg>
+      </a>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span>UNREAL ENGINE</span><i>✳</i>
+          <span>BLUEPRINT</span><i>✳</i>
+          <span>CHARACTER MORPH</span><i>✳</i>
+          <span>WEAPON ASSEMBLY</span><i>✳</i>
+          <span>AUTOMOTIVE VISUALIZATION</span><i>✳</i>
+          <span>MATERIAL EDITOR</span><i>✳</i>
+        </div>
+        <div class="ticker__group">
+          <span>UNREAL ENGINE</span><i>✳</i>
+          <span>BLUEPRINT</span><i>✳</i>
+          <span>CHARACTER MORPH</span><i>✳</i>
+          <span>WEAPON ASSEMBLY</span><i>✳</i>
+          <span>AUTOMOTIVE VISUALIZATION</span><i>✳</i>
+          <span>MATERIAL EDITOR</span><i>✳</i>
+        </div>
+      </div>
+    </div>
+
+    <section class="work layout" id="work" aria-labelledby="work-title">
+      <header class="work-head">
+        <p class="section-tag reveal"><span>01—03</span> / SELECTED WORK</p>
+        <div class="work-head__row">
+          <h2 class="reveal" id="work-title">三个原型，<br><em>三条</em>交互路径。</h2>
+          <div class="work-head__side reveal" style="--delay: 1">
+            <p>从第三人称角色到材质蓝图，每个项目都从一个具体的交互问题出发。视频是实机运行画面，截图直接来自 Unreal Engine 编辑器。</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- 01 · 兽变 -->
+      <article class="project project--morph" id="morph" aria-labelledby="morph-title">
+        <header class="project-head">
+          <div class="project-id reveal">
+            <span class="project-num" aria-hidden="true">01</span>
+            <span class="project-label">PROJECT 01<br>/ C01 + C03</span>
+          </div>
+          <div class="project-heading reveal" style="--delay: 1">
+            <h2 class="project-title" id="morph-title">兽变<span class="project-title__en">WILD MORPH</span></h2>
+          </div>
+          <p class="project-lead reveal" style="--delay: 2">
+            <strong>第三人称 · 动物形态切换</strong>
+            <span>走进触发区，换一副身体继续闯关。</span>
+          </p>
+        </header>
+
+        <div class="project-body">
+          <figure class="reel reveal">
+            <div class="reel-top">
+              <span><i aria-hidden="true"></i>DEMO REEL / 01</span>
+              <span>RECORDED IN-ENGINE · 00:17</span>
+            </div>
+            <div class="video-frame" data-video-frame>
+              <video class="reel-video" playsinline preload="none" poster="assets/posters/wild-morph.jpg" controls aria-label="《兽变》演示视频">
+                <source src="assets/video/wild-morph.mp4" type="video/mp4">
+                你的浏览器不支持 HTML5 视频，请<a href="assets/video/wild-morph.mp4">直接下载演示视频</a>观看。
+              </video>
+              <button class="video-cover" type="button" data-video-cover aria-label="播放《兽变》演示视频">
+                <img src="assets/posters/wild-morph.jpg" alt="" width="1280" height="720" loading="lazy">
+                <span class="video-cover__top">
+                  <span>DEMO REEL / 01</span>
+                  <span>00:17</span>
+                </span>
+                <span class="video-cover__play">
+                  <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span data-cover-label>播放演示</span>
+                </span>
+                <span class="video-cover__sub">点击播放 · 无声演示</span>
+                <span class="video-cover__bottom">
+                  <span>第三人称 · 形态切换</span>
+                  <span>MP4 / 720P</span>
+                </span>
+              </button>
+            </div>
+            <figcaption>
+              <span>实机演示 · 人形 / 狐 / 鹿 / 狼 / 猪形态切换</span>
+              <span>UNREAL ENGINE</span>
+            </figcaption>
+          </figure>
+
+          <aside class="project-side reveal" style="--delay: 1">
+            <p class="side-tag">/ 项目说明</p>
+            <p class="project-desc">
+              从第三人称模板出发，把「变成动物」做成关卡里的触发机制。走进触发区后，角色会被替换成狐、鹿、狼或猪，再以新的身体继续移动、跳跃和探索。
+            </p>
+            <ul class="chips" aria-label="技术关键词">
+              <li>Unreal Engine</li>
+              <li>第三人称</li>
+              <li>蓝图</li>
+              <li>角色变形</li>
+            </ul>
+            <dl class="specs">
+              <div><dt>项目编号</dt><dd>C01 + C03</dd></div>
+              <div><dt>交互类型</dt><dd>第三人称 / 形态切换</dd></div>
+              <div><dt>关键蓝图</dt><dd>BP_Player · BP_ToDeer<br>BP_ThirdPersonCharacter</dd></div>
+              <div><dt>相关资产</dt><dd>DeerStag · M_Boom</dd></div>
+              <div><dt>演示时长</dt><dd>00:17</dd></div>
+            </dl>
+            <p class="note">C01 与 C03 是同一个项目的两个部分：C01 侧重输入交互，C03 负责变身触发与形态切换。</p>
+          </aside>
+        </div>
+
+        <div class="gallery-block">
+          <div class="gallery-head reveal">
+            <span>/ EDITOR SCREENSHOTS</span>
+            <span>03 张 · 点击放大</span>
+          </div>
+          <div class="gallery">
+            <figure class="shot reveal">
+              <button class="shot__open" type="button" data-caption="关卡视图 · 鹿形角色与多层平台场景" aria-label="放大查看：关卡视图，鹿形角色与多层平台场景">
+                <img src="assets/images/morph-level.webp" alt="Unreal Engine 关卡视图，场景中分布着多只鹿形角色和跳台" width="1920" height="1059" loading="lazy">
+                <span class="shot__view" aria-hidden="true">VIEW ↗</span>
+              </button>
+              <figcaption><span><b>FIG. 01</b>关卡视图</span><span>鹿形角色 / 多层平台</span></figcaption>
+            </figure>
+            <figure class="shot reveal" style="--delay: 1">
+              <button class="shot__open" type="button" data-caption="静态网格编辑器 · DeerStag 模型与材质细节" aria-label="放大查看：静态网格编辑器中的 DeerStag 模型">
+                <img src="assets/images/morph-deerstag.webp" alt="Unreal Engine 静态网格编辑器中一只带鹿角的 DeerStag 模型特写" width="1920" height="1059" loading="lazy">
+                <span class="shot__view" aria-hidden="true">VIEW ↗</span>
+              </button>
+              <figcaption><span><b>FIG. 02</b>DeerStag 静态网格</span><span>模型 / 材质细节</span></figcaption>
+            </figure>
+            <figure class="shot reveal" style="--delay: 2">
+              <button class="shot__open" type="button" data-caption="BP_Player 事件图 · 输入与追踪逻辑（C01）" aria-label="放大查看：BP_Player 事件图">
+                <img src="assets/images/morph-blueprint.webp" alt="Unreal Engine 蓝图编辑器中 BP_Player 的事件图，包含输入、射线检测等节点" width="1920" height="1059" loading="lazy">
+                <span class="shot__view" aria-hidden="true">VIEW ↗</span>
+              </button>
+              <figcaption><span><b>FIG. 03</b>BP_Player 事件图（C01）</span><span>蓝图 / 输入与追踪</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 · 拆械 -->
+      <article class="project project--assembly" id="assembly" aria-labelledby="assembly-title">
+        <header class="project-head">
+          <div class="project-id reveal">
+            <span class="project-num" aria-hidden="true">02</span>
+            <span class="project-label">PROJECT 02<br>/ C02</span>
+          </div>
+          <div class="project-heading reveal" style="--delay: 1">
+            <h2 class="project-title" id="assembly-title">拆械<span class="project-title__en">WEAPON ASSEMBLY</span></h2>
+          </div>
+          <p class="project-lead reveal" style="--delay: 2">
+            <strong>枪械拆装 · 组装交互</strong>
+            <span>把散落的零件，一件件装回枪身。</span>
+          </p>
+        </header>
+
+        <div class="project-body">
+          <figure class="reel reveal">
+            <div class="reel-top">
+              <span><i aria-hidden="true"></i>DEMO REEL / 02</span>
+              <span>RECORDED IN-ENGINE · 00:12</span>
+            </div>
+            <div class="video-frame" data-video-frame>
+              <video class="reel-video" playsinline preload="none" poster="assets/posters/weapon-assembly.jpg" controls aria-label="《拆械》演示视频">
+                <source src="assets/video/weapon-assembly.mp4" type="video/mp4">
+                你的浏览器不支持 HTML5 视频，请<a href="assets/video/weapon-assembly.mp4">直接下载演示视频</a>观看。
+              </video>
+              <button class="video-cover" type="button" data-video-cover aria-label="播放《拆械》演示视频">
+                <img src="assets/posters/weapon-assembly.jpg" alt="" width="1280" height="720" loading="lazy">
+                <span class="video-cover__top">
+                  <span>DEMO REEL / 02</span>
+                  <span>00:12</span>
+                </span>
+                <span class="video-cover__play">
+                  <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span data-cover-label>播放演示</span>
+                </span>
+                <span class="video-cover__sub">点击播放 · 无声演示</span>
+                <span class="video-cover__bottom">
+                  <span>枪械拆装 · 零件归位</span>
+                  <span>MP4 / 720P</span>
+                </span>
+              </button>
+            </div>
+            <figcaption>
+              <span>实机演示 · 步枪零件从散落悬浮到完整组装</span>
+              <span>UNREAL ENGINE</span>
+            </figcaption>
+          </figure>
+
+          <aside class="project-side reveal" style="--delay: 1">
+            <p class="side-tag">/ 项目说明</p>
+            <p class="project-desc">
+              把步枪拆成枪管、机匣、弹匣、枪托等独立零件，让它们悬浮在场景中，再由蓝图驱动逐件归位。演示从零件散落开始，到一把完整的枪械成型结束。
+            </p>
+            <ul class="chips" aria-label="技术关键词">
+              <li>Unreal Engine</li>
+              <li>枪械拆装</li>
+              <li>蓝图</li>
+              <li>材质叠加</li>
+            </ul>
+            <dl class="specs">
+              <div><dt>项目编号</dt><dd>C02</dd></div>
+              <div><dt>交互类型</dt><dd>枪械拆装 / 组装演示</dd></div>
+              <div><dt>关键蓝图</dt><dd>BP_KT · BP_Pawn</dd></div>
+              <div><dt>相关材质</dt><dd>M_Overlay</dd></div>
+              <div><dt>演示时长</dt><dd>00:12</dd></div>
+            </dl>
+            <p class="note">项目从零件悬浮状态开始，最后收束为完整枪械；BP_KT 负责组装逻辑，BP_Pawn 组织镜头与交互。</p>
+          </aside>
+        </div>
+
+        <div class="gallery-block">
+          <div class="gallery-head reveal">
+            <span>/ EDITOR SCREENSHOTS</span>
+            <span>03 张 · 点击放大</span>
+          </div>
+          <div class="gallery">
+            <figure class="shot reveal">
+              <button class="shot__open" type="button" data-caption="关卡视图 · 步枪零件悬浮在场景中等待组装" aria-label="放大查看：关卡视图，步枪零件悬浮在场景中">
+                <img src="assets/images/assembly-level.webp" alt="Unreal Engine 关卡视图中，一把步枪被拆成零件悬浮在空中" width="1920" height="1059" loading="lazy">
+                <span class="shot__view" aria-hidden="true">VIEW ↗</span>
+              </button>
+              <figcaption><span><b>FIG. 01</b>关卡视图</span><span>零件悬浮 / 待组装</span></figcaption>
+            </figure>
+            <figure class="shot reveal" style="--delay: 1">
+              <button class="shot__open" type="button" data-caption="内容浏览器 · 枪械模型与材质资产" aria-label="放大查看：内容浏览器中的枪械资产">
+                <img src="assets/images/assembly-assets.webp" alt="Unreal Engine 内容浏览器，展示枪械零件模型与材质资产缩略图" width="1920" height="1059" loading="lazy">
+                <span class="shot__view" aria-hidden="true">VIEW ↗</span>
+              </button>
+              <figcaption><span><b>FIG. 02</b>内容浏览器</span><span>模型 / 材质资产</span></figcaption>
+            </figure>
+            <figure class="shot reveal" style="--delay: 2">
+              <button class="shot__open" type="button" data-caption="BP_KT 事件图 · 零件组装逻辑" aria-label="放大查看：BP_KT 事件图">
+                <img src="assets/images/assembly-blueprint.webp" alt="Unreal Engine 蓝图编辑器中 BP_KT 的事件图，包含多个事件节点和函数调用" width="1920" height="1059" loading="lazy">
+                <span class="shot__view" aria-hidden="true">VIEW ↗</span>
+              </button>
+              <figcaption><span><b>FIG. 03</b>BP_KT 事件图</span><span>蓝图 / 零件组装逻辑</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 · 极氪 -->
+      <article class="project project--zeekr" id="zeekr" aria-labelledby="zeekr-title">
+        <header class="project-head">
+          <div class="project-id reveal">
+            <span class="project-num" aria-hidden="true">03</span>
+            <span class="project-label">PROJECT 03<br>/ C04</span>
+          </div>
+          <div class="project-heading reveal" style="--delay: 1">
+            <h2 class="project-title" id="zeekr-title">极氪<span class="project-title__en">ZEEKR STUDY</span></h2>
+          </div>
+          <p class="project-lead reveal" style="--delay: 2">
+            <strong>车漆切换 · 爆炸视图</strong>
+            <span>从车漆到结构，把一辆车拆开来看。</span>
+          </p>
+        </header>
+
+        <div class="project-body">
+          <figure class="reel reveal">
+            <div class="reel-top">
+              <span><i aria-hidden="true"></i>DEMO REEL / 03</span>
+              <span>RECORDED IN-ENGINE · 00:23</span>
+            </div>
+            <div class="video-frame" data-video-frame>
+              <video class="reel-video" playsinline preload="none" poster="assets/posters/zeekr-study.jpg" controls aria-label="《极氪》演示视频">
+                <source src="assets/video/zeekr-study.mp4" type="video/mp4">
+                你的浏览器不支持 HTML5 视频，请<a href="assets/video/zeekr-study.mp4">直接下载演示视频</a>观看。
+              </video>
+              <button class="video-cover" type="button" data-video-cover aria-label="播放《极氪》演示视频">
+                <img src="assets/posters/zeekr-study.jpg" alt="" width="1280" height="720" loading="lazy">
+                <span class="video-cover__top">
+                  <span>DEMO REEL / 03</span>
+                  <span>00:23</span>
+                </span>
+                <span class="video-cover__play">
+                  <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span data-cover-label>播放演示</span>
+                </span>
+                <span class="video-cover__sub">点击播放 · 无声演示</span>
+                <span class="video-cover__bottom">
+                  <span>车漆切换 · 爆炸视图</span>
+                  <span>MP4 / 720P</span>
+                </span>
+              </button>
+            </div>
+            <figcaption>
+              <span>实机演示 · 车漆换色、部件分解与重新组合</span>
+              <span>UNREAL ENGINE</span>
+            </figcaption>
+          </figure>
+
+          <aside class="project-side reveal" style="--delay: 1">
+            <p class="side-tag">/ 项目说明</p>
+            <p class="project-desc">
+              以极氪汽车模型为对象，搭建一个可以换色、拆解和重组车辆的展示 Demo。BP_Zeekr 管理车辆上的各个组件，BP_Camera 驱动不同展示角度的镜头，M_ChangePaint 处理车漆颜色切换。
+            </p>
+            <ul class="chips" aria-label="技术关键词">
+              <li>Unreal Engine</li>
+              <li>汽车可视化</li>
+              <li>材质切换</li>
+              <li>镜头控制</li>
+            </ul>
+            <dl class="specs">
+              <div><dt>项目编号</dt><dd>C04</dd></div>
+              <div><dt>交互类型</dt><dd>汽车可视化 / 车漆切换</dd></div>
+              <div><dt>关键蓝图</dt><dd>BP_Zeekr · BP_Camera</dd></div>
+              <div><dt>相关材质</dt><dd>M_ChangePaint</dd></div>
+              <div><dt>演示时长</dt><dd>00:23</dd></div>
+            </dl>
+            <p class="note">基于极氪汽车模型的非官方交互练习，仅用于作品展示。演示从俯视整车开始，经过部件分解，再重新组合成车。</p>
+          </aside>
+        </div>
+
+        <div class="gallery-block">
+          <div class="gallery-head reveal">
+            <span>/ EDITOR SCREENSHOTS</span>
+            <span>03 张 · 点击放大</span>
+          </div>
+          <div class="gallery">
+            <figure class="shot reveal">
+              <button class="shot__open" type="button" data-caption="关卡视图 · 黑色背景中的白色极氪整车模型" aria-label="放大查看：关卡视图中的白色整车模型">
+                <img src="assets/images/zeekr-level.webp" alt="Unreal Engine 关卡视图中，一辆白色极氪汽车模型停在黑色背景前" width="1920" height="1059" loading="lazy">
+                <span class="shot__view" aria-hidden="true">VIEW ↗</span>
+              </button>
+              <figcaption><span><b>FIG. 01</b>关卡视图</span><span>白色整车模型 / 黑色背景</span></figcaption>
+            </figure>
+            <figure class="shot reveal" style="--delay: 1">
+              <button class="shot__open" type="button" data-caption="BP_Zeekr 组件视口 · 正在编辑的车辆蓝图" aria-label="放大查看：BP_Zeekr 组件视口">
+                <img src="assets/images/zeekr-blueprint.webp" alt="Unreal Engine 蓝图编辑器中 BP_Zeekr 的组件视口，显示一辆白色汽车" width="1920" height="1059" loading="lazy">
+                <span class="shot__view" aria-hidden="true">VIEW ↗</span>
+              </button>
+              <figcaption><span><b>FIG. 02</b>BP_Zeekr 组件视口</span><span>蓝图 / 车辆组件</span></figcaption>
+            </figure>
+            <figure class="shot reveal" style="--delay: 2">
+              <button class="shot__open" type="button" data-caption="BP_Camera 事件图 · 镜头切换逻辑" aria-label="放大查看：BP_Camera 事件图">
+                <img src="assets/images/zeekr-camera.webp" alt="Unreal Engine 蓝图编辑器中 BP_Camera 的事件图，包含多条分支逻辑与镜头控制节点" width="1920" height="1059" loading="lazy">
+                <span class="shot__view" aria-hidden="true">VIEW ↗</span>
+              </button>
+              <figcaption><span><b>FIG. 03</b>BP_Camera 事件图</span><span>蓝图 / 镜头切换</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="outro" aria-labelledby="outro-title">
+      <div class="layout">
+        <p class="section-tag reveal"><span>/</span> END OF REEL</p>
+        <h2 class="outro-title reveal" id="outro-title" style="--delay: 1">三个世界，<br>一套<em>引擎</em>。</h2>
+        <p class="outro-desc reveal" style="--delay: 2">
+          从角色到载具，用 Unreal Engine 的蓝图与材质系统，把想法快速做成能运行、能体验的原型。源码、视频和截图都已经整理到 GitHub。
+        </p>
+        <div class="outro-actions reveal" style="--delay: 3">
+          <a class="btn btn--solid" href="https://github.com/Swind223/ue-showcase" target="_blank" rel="noopener noreferrer">
+            <span>在 GitHub 查看</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M17 7H8m9 0v9"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#top">
+            <span>回到顶部</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V4m0 0l-6 6m6-6l6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#top" aria-label="回到页面顶部">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.8l2.3 7 7.1-2.2-5.2 5.2 5.2 5.2-7.1-2.2-2.3 7-2.3-7-7.1 2.2 5.2-5.2-5.2-5.2 7.1 2.2z"/></svg>
+      SWIND / UE LAB
+    </a>
+    <p>© <span data-year>2026</span> SWIND · 个人交互原型作品集</p>
+    <p>Static site · Hosted on GitHub Pages</p>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox__bar">
+      <span class="lightbox__title">/ SCREENSHOT VIEWER</span>
+      <button class="lightbox__close" type="button" data-lightbox-close aria-label="关闭截图预览">
+        关闭 <kbd>ESC</kbd>
+      </button>
+    </div>
+    <div class="lightbox__stage">
+      <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="上一张截图">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <img class="lightbox__img" id="lightbox-img" alt="">
+      <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="下一张截图">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="lightbox__caption">
+      <span id="lightbox-caption"></span>
+      <span class="lightbox__counter" id="lightbox-counter">1 / 3</span>
+    </div>
+  </dialog>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
